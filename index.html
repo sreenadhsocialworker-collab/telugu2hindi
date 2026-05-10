@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Telugu to Hindi Translator</title>
+</head>
+<body>
+  <h2>Telugu → Hindi Translator</h2>
+  
+  <!-- Input box for Telugu text -->
+  <textarea id="teluguText" rows="4" cols="50" placeholder="తెలుగు వాక్యం ఇక్కడ టైప్ చేయండి"></textarea>
+  <br><br>
+  
+  <!-- Button to trigger translation -->
+  <button onclick="translateText()">Translate to Hindi</button>
+  
+  <h3>Hindi Translation:</h3>
+  <p id="hindiOutput"></p>
+
+  <script>
+    async function translateText() {
+      const inputText = document.getElementById("teluguText").value;
+
+      // Example using Google Translate API (requires API key)
+      const response = await fetch(
+        "https://translation.googleapis.com/language/translate/v2?key=YOUR_API_KEY",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            q: inputText,
+            source: "te",   // Telugu
+            target: "hi"    // Hindi
+          })
+        }
+      );
+
+      const data = await response.json();
+      document.getElementById("hindiOutput").innerText =
+        data.data.translations[0].translatedText;
+    }
+  </script>
+</body>
+</html>
