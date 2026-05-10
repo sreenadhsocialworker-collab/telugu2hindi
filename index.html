@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Telugu 2 Hindi Translator</title>
+  <title>English 2 Telugu Translator</title>
 </head>
 <body>
-  <h2>Telugu → Hindi Translator</h2>
+  <h2>English → Telugu Translator</h2>
   
-  <!-- Input box for Telugu text -->
-  <textarea id="teluguText" rows="4" cols="50" placeholder="తెలుగు వాక్యం ఇక్కడ టైప్ చేయండి"></textarea>
+  <!-- Input box for English text -->
+  <textarea id="englishText" rows="4" cols="50" placeholder="Type English sentence here"></textarea>
   <br><br>
   
   <!-- Button to trigger translation -->
-  <button onclick="translateText()">Translate to Hindi</button>
+  <button onclick="translateText()">Translate to Telugu</button>
   
-  <h3>Hindi Translation:</h3>
-  <p id="hindiOutput"></p>
+  <h3>Telugu Translation:</h3>
+  <p id="teluguOutput"></p>
 
   <script>
     async function translateText() {
-      const inputText = document.getElementById("teluguText").value;
+      const inputText = document.getElementById("englishText").value;
 
       // Example using Google Translate API (requires API key)
       const response = await fetch(
@@ -29,14 +29,14 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             q: inputText,
-            source: "te",   // Telugu
-            target: "hi"    // Hindi
+            source: "en",   // English
+            target: "te"    // Telugu
           })
         }
       );
 
       const data = await response.json();
-      document.getElementById("hindiOutput").innerText =
+      document.getElementById("teluguOutput").innerText =
         data.data.translations[0].translatedText;
     }
   </script>
